@@ -252,7 +252,7 @@ input::placeholder{color:#8A5A6C}
 /* guirlande de cœurs */
 .garland{display:block;width:min(340px,80%);height:auto;margin:0 auto}
 .garland path.line{stroke-dasharray:520;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease-out)}
-.reveal:not(.is-in) .garland path.line,.garland.reveal:not(.is-in) path.line{stroke-dashoffset:520}
+.js .reveal:not(.is-in) .garland path.line,.js .garland.reveal:not(.is-in) path.line{stroke-dashoffset:520}
 
 /* à propos */
 .hello{text-align:center}
@@ -339,8 +339,8 @@ input::placeholder{color:#8A5A6C}
 .page-head{padding-block:30px 10px}
 
 /* apparitions au scroll */
-.reveal{opacity:0;transform:translateY(22px) rotate(calc(var(--r,0deg) + 1.5deg));transition:opacity .7s var(--ease-out),transform .9s var(--ease-out);transition-delay:var(--d,0ms)}
-.reveal.is-in{opacity:1;transform:rotate(var(--r,0deg))}
+.js .reveal{opacity:0;transform:translateY(22px) rotate(calc(var(--r,0deg) + 1.5deg));transition:opacity .7s var(--ease-out),transform .9s var(--ease-out);transition-delay:var(--d,0ms)}
+.js .reveal.is-in{opacity:1;transform:rotate(var(--r,0deg))}
 .stamp{animation:stamp .9s var(--ease-out) both}
 @keyframes stamp{from{opacity:0;transform:scale(1.14) rotate(-3deg);filter:blur(5px)}60%{opacity:1;filter:blur(0)}to{transform:none}}
 .settle{animation:settle .9s var(--ease-out) both;animation-delay:var(--d,0ms)}
@@ -369,7 +369,7 @@ input::placeholder{color:#8A5A6C}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:rotate(var(--r,0deg))}
+  .js .reveal{opacity:1;transform:rotate(var(--r,0deg))}
   .deck .disc{transform:none}
 }
 .nominee:hover .spin{animation-play-state:running}

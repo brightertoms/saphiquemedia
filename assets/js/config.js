@@ -1,3 +1,4 @@
+document.documentElement.classList.add("js");
 /* ============================================================
    RÉGLAGES DU SITE — c'est le seul fichier à modifier pour
    brancher les réseaux, la playlist et la newsletter.
