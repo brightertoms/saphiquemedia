@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les actus pop & queer · Saphique Média</title>
+<meta name="description" content="Toutes les actus pop & queer de Saphique Média.">
+<meta name="theme-color" content="#EBB2BF">
+<meta property="og:title" content="Les actus pop & queer · Saphique Média">
+<meta property="og:description" content="Toutes les actus pop & queer de Saphique Média.">
+<meta property="og:image" content="img/logo-carre.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/corinthia-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/config.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="mockbar">Maquette du futur site de Saphique Média : photos et liens à brancher</div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html"><img src="img/logo-saphique.png" alt="Saphique Média, accueil" width="904" height="346"></a>
+    <nav class="nav" aria-label="Rubriques"><a href="actus.html" aria-current="page">Actus pop & queer</a><a href="playlist.html">Playlists</a><a href="films-series.html">Films & séries</a><a href="portraits.html">Portraits</a><a href="lexique.html">Lexique</a><a href="a-propos.html">À propos</a></nav>
+    <div class="head-cta">
+      <a class="btn btn-wine" href="#abonne">abonne-toi !</a>
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-sheet grain">
+    <span class="tape"></span>
+    <button class="drawer-close" type="button" data-close aria-label="Fermer le menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav aria-label="Menu principal"><a href="index.html">Accueil</a><a href="actus.html">Actus pop & queer</a><a href="playlist.html">Playlists</a><a href="films-series.html">Films & séries</a><a href="portraits.html">Portraits</a><a href="lexique.html">Lexique</a><a href="a-propos.html">À propos</a></nav>
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-wine" data-link="instagram" href="https://www.instagram.com/saphiquemedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a><a class="btn btn-white" data-link="tiktok" href="https://www.tiktok.com/@saphiquemedia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.8 2.3 4.6 5 4.8"/></svg>TikTok</a></div>
+  </div>
+</div>
+<main id="contenu">
+
+<section class="section page-head">
+  <div class="wrap">
+    <h1 class="title settle"><span class="caps">Les actus</span><span class="sig">pop &amp; queer</span></h1>
+    <p class="lede settle" style="--d:150ms">Restez à l’affût des dernières news de la pop culture saphique : musique, cinéma, mode et people. Attention, le tea peut s’avérer très sucré.</p>
+    <div class="chips settle" style="--d:250ms" data-filters="#liste-actus" role="group" aria-label="Filtrer les actus">
+      <button class="chip" type="button" data-filter="tout" aria-pressed="true">Tout</button>
+      <button class="chip" type="button" data-filter="musique" aria-pressed="false">Musique</button>
+      <button class="chip" type="button" data-filter="cinema" aria-pressed="false">Cinéma</button>
+      <button class="chip" type="button" data-filter="mode" aria-pressed="false">Mode</button>
+      <button class="chip" type="button" data-filter="people" aria-pressed="false">People</button>
+    </div>
+    <div class="cards" id="liste-actus"><a class="card reveal " href="article-grammys-2027.html" data-cat="musique" style="--d:0ms"><div class="polaroid" style="--r:-2deg"><div class="ph " style="--slot:#9C3A63;--slot-ink:#fff;"><img src="img/photos/actu-grammys.jpg" alt="Photo de l’article" loading="lazy"><span class="ph-label" aria-hidden="true">Photo de l’article<small>img/photos/actu-grammys.jpg</small></span></div></div><span class="card-tag">musique</span><h3>Grammys 2027 : les femmes à l’honneur</h3><p>Cette année, nos girlies ont explosé les records de nominations.</p><span class="date">17 novembre 2026</span></a><a class="card reveal " href="#" data-cat="musique" style="--d:90ms"><div class="polaroid" style="--r:1.5deg"><div class="ph " style="--slot:#E59BC4;--slot-ink:#3A0716;"><img src="img/photos/actu-brit-awards.jpg" alt="Photo de l’article" loading="lazy"><span class="ph-label" aria-hidden="true">Photo de l’article<small>img/photos/actu-brit-awards.jpg</small></span></div></div><span class="card-tag">musique</span><h3>BRIT Awards 2025 : les moments queer de la soirée</h3><p>Charli XCX, Sabrina Carpenter, JADE, Raye : ce qu’il faut retenir.</p><span class="date">7 mars 2025</span></a><a class="card reveal video" href="#" data-cat="people" style="--d:180ms"><div class="polaroid" style="--r:-1deg"><span class="play"><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M2 2l14 8-14 8z" fill="#7D1640"/></svg></span><div class="ph " style="--slot:#C98AA0;--slot-ink:#3A0716;"><img src="img/photos/actu-micro-trottoir.jpg" alt="Photo de l’article" loading="lazy"><span class="ph-label" aria-hidden="true">Photo de l’article<small>img/photos/actu-micro-trottoir.jpg</small></span></div></div><span class="card-tag">micro-trottoir</span><h3>Ariana Grande : c’est quoi votre rôle de rêve ?</h3><p>On a posé la question aux fans, dans la rue, à Paris.</p></a><a class="card reveal " href="#" data-cat="musique" style="--d:0ms"><div class="polaroid" style="--r:2deg"><div class="ph " style="--slot:#D2283A;--slot-ink:#fff;"><img src="img/photos/actu-adela.jpg" alt="Photo de l’article" loading="lazy"><span class="ph-label" aria-hidden="true">Photo de l’article<small>img/photos/actu-adela.jpg</small></span></div></div><span class="card-tag">nouveau son</span><h3>Adéla : « Ain’t in LA »</h3><p>Le single qu’on écoute en boucle cette semaine.</p></a><a class="card reveal " href="portraits.html" data-cat="musique people" style="--d:90ms"><div class="polaroid" style="--r:-1.5deg"><div class="ph " style="--slot:#5D6F9A;--slot-ink:#fff;"><img src="img/photos/actu-kehlani.jpg" alt="Photo de l’article" loading="lazy"><span class="ph-label" aria-hidden="true">Photo de l’article<small>img/photos/actu-kehlani.jpg</small></span></div></div><span class="card-tag">portrait</span><h3>Kehlani : au-delà de la musique, la voix d’une génération engagée</h3></a><a class="card reveal " href="#" data-cat="cinema" style="--d:180ms"><div class="polaroid" style="--r:1deg"><div class="ph " style="--slot:#B5485C;--slot-ink:#fff;"><img src="img/photos/actu-ariana-cinema.jpg" alt="Photo de l’article" loading="lazy"><span class="ph-label" aria-hidden="true">Photo de l’article<small>img/photos/actu-ariana-cinema.jpg</small></span></div></div><span class="card-tag">cinéma</span><h3>Ariana Grande : de la scène au grand écran</h3></a><a class="card reveal " href="portraits.html" data-cat="musique" style="--d:0ms"><div class="polaroid" style="--r:-2deg"><div class="ph " style="--slot:#B8735A;--slot-ink:#fff;"><img src="img/photos/actu-doechii.jpg" alt="Photo de l’article" loading="lazy"><span class="ph-label" aria-hidden="true">Photo de l’article<small>img/photos/actu-doechii.jpg</small></span></div></div><span class="card-tag">portrait</span><h3>Doechii : la nouvelle icône queer du rap à suivre absolument</h3></a></div>
+  </div>
+</section>
+
+<section id="abonne" class="dark section newsletter">
+  <svg class="brushframe" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="rough-nl"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter></defs><rect x="1.2%" y="5%" width="97.6%" height="90%" fill="none" stroke="#E8579A" stroke-width="12" filter="url(#rough-nl)"/></svg>
+  <div class="wrap" style="max-width:780px;position:relative">
+    <h2 class="reveal">abonne-toi !</h2>
+    <p style="margin-top:10px;font-weight:600;font-style:italic;font-size:18px">@saphiquemedia</p>
+    <p class="lede" style="margin:18px auto 0;max-width:52ch">Une fois par mois, le récap pop &amp; queer dans ta boîte mail : les news, la playlist et les sorties à ne pas rater.</p>
+    <form class="nl-form" data-newsletter novalidate>
+      <label>Ton adresse e-mail<input type="email" name="email" autocomplete="email" placeholder="prenom@exemple.fr" required></label>
+      <button class="btn btn-hot" type="submit">Je m’abonne</button>
+    </form>
+    <p class="nl-msg" role="status"></p>
+    <p style="margin-top:26px;font-size:15px;color:var(--rose-text)">Une collab, une info, un tea à partager ? <a data-link="email" href="mailto:contact@saphiquemedia.com" style="color:#fff;font-weight:600"><span data-email-text>contact@saphiquemedia.com</span></a></p>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand"><span class="round"><img src="img/logo-carre.jpg" alt="" width="56" height="56"></span><span>Saphique Média · <span data-year>2026</span><br><span style="opacity:.8">La pop culture, côté femmes queer et personnes non binaires.</span></span></div>
+    <nav class="foot-links" aria-label="Liens du pied de page">
+      <a data-link="instagram" href="https://www.instagram.com/saphiquemedia">Instagram</a>
+      <a data-link="tiktok" href="https://www.tiktok.com/@saphiquemedia">TikTok</a>
+      <a href="lexique.html">Lexique</a>
+      <a href="a-propos.html">À propos</a>
+      <a data-link="email" href="mailto:contact@saphiquemedia.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
