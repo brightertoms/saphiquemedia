@@ -171,18 +171,74 @@
     }, 500);
   });
 
-  /* Spotify : lecteur de la playlist du mois */
-  document.querySelectorAll("[data-spotify]").forEach(function (box) {
-    var m = (C.spotifyPlaylist || "").match(/playlist\/([A-Za-z0-9]+)/);
-    if (!m) return;
+  /* Playlist : titres depuis config.js, lecteurs Spotify et Apple Music */
+  if (Array.isArray(C.playlistTracks) && C.playlistTracks.length) {
+    document.querySelectorAll("[data-tracks]").forEach(function (ol) {
+      ol.innerHTML = "";
+      C.playlistTracks.forEach(function (t) {
+        var li = document.createElement("li");
+        var b = document.createElement("b"); b.textContent = t[0];
+        var i = document.createElement("i"); i.textContent = t[1] || "";
+        li.appendChild(b); li.appendChild(i); ol.appendChild(li);
+      });
+    });
+  }
+  function frame(src, h, title) {
     var f = document.createElement("iframe");
-    f.src = "https://open.spotify.com/embed/playlist/" + m[1] + "?utm_source=generator&theme=0";
-    f.width = "100%"; f.height = "380"; f.loading = "lazy";
-    f.style.border = "0"; f.style.borderRadius = "14px";
-    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    f.title = "Playlist du mois sur Spotify";
-    box.innerHTML = ""; box.appendChild(f);
-    box.hidden = false;
+    f.src = src; f.width = "100%"; f.height = String(h); f.loading = "lazy"; f.title = title;
+    f.style.border = "0"; f.style.borderRadius = "14px"; f.style.display = "block"; f.style.marginBottom = "18px";
+    f.allow = "autoplay *; clipboard-write; encrypted-media *; fullscreen *; picture-in-picture";
+    f.setAttribute("sandbox", "allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation");
+    return f;
+  }
+  document.querySelectorAll("[data-players]").forEach(function (box) {
+    var sp = (C.spotifyPlaylist || "").match(/playlist\/([A-Za-z0-9]+)/);
+    var am = (C.appleMusicPlaylist || "").match(/music\.apple\.com\/(.+)$/);
+    if (!sp && !am) return;
+    box.innerHTML = "";
+    if (sp) box.appendChild(frame("https://open.spotify.com/embed/playlist/" + sp[1] + "?utm_source=generator&theme=0", 380, "Playlist du mois sur Spotify"));
+    if (am) box.appendChild(frame("https://embed.music.apple.com/" + am[1].split("?")[0], 450, "Playlist du mois sur Apple Music"));
+  });
+
+  /* Vidéos Instagram (micro-trottoirs) : elles se lisent directement sur le site */
+  var reelModal = null;
+  function openReel(url, title) {
+    if (!reelModal) {
+      reelModal = document.createElement("dialog");
+      reelModal.className = "reel-modal";
+      reelModal.setAttribute("aria-label", "Vidéo");
+      reelModal.innerHTML = '<div class="reel-sheet"><span class="tape"></span>' +
+        '<button class="reel-close" type="button" aria-label="Fermer la vidéo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        '<div class="reel-box"></div><div class="reel-foot"><span class="reel-title"></span><a target="_blank" rel="noopener">Voir sur Instagram</a></div></div>';
+      document.body.appendChild(reelModal);
+      reelModal.querySelector(".reel-close").addEventListener("click", function () { reelModal.close(); });
+      reelModal.addEventListener("click", function (e) { if (e.target === reelModal) reelModal.close(); });
+      reelModal.addEventListener("close", function () { reelModal.querySelector(".reel-box").innerHTML = ""; });
+    }
+    var box = reelModal.querySelector(".reel-box");
+    box.innerHTML = '<p class="reel-wait">La vidéo arrive…</p>';
+    var bq = document.createElement("blockquote");
+    bq.className = "instagram-media";
+    bq.setAttribute("data-instgrm-permalink", url);
+    bq.setAttribute("data-instgrm-version", "14");
+    box.appendChild(bq);
+    reelModal.querySelector(".reel-title").textContent = title || "";
+    reelModal.querySelector(".reel-foot a").href = url;
+    if (typeof reelModal.showModal === "function") reelModal.showModal(); else reelModal.setAttribute("open", "");
+    if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
+    else loadScript("https://www.instagram.com/embed.js");
+    var tries = 0, t = setInterval(function () {
+      tries++;
+      if (box.querySelector("iframe")) { var w = box.querySelector(".reel-wait"); if (w) w.remove(); clearInterval(t); }
+      else if (tries > 20) { var w2 = box.querySelector(".reel-wait"); if (w2) w2.textContent = "La vidéo ne se charge pas ici. Regarde-la sur Instagram !"; clearInterval(t); }
+    }, 500);
+  }
+  document.querySelectorAll("[data-reel]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var h = a.querySelector("h3");
+      openReel(a.getAttribute("data-reel"), h ? h.textContent : "");
+    });
   });
 
   /* Newsletter */

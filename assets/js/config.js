@@ -17,9 +17,23 @@ window.SAPHIQUE = {
   // par exemple "https://www.instagram.com/p/ABC123xyz/"
   instagramPost: "",
 
-  // Playlist du mois : colle l'adresse de la playlist Spotify,
-  // par exemple "https://open.spotify.com/playlist/37i9dQZF1DX..."
+  // Playlist du mois : crée la playlist sur Spotify et/ou Apple Music,
+  // puis colle ici son adresse (bouton Partager > Copier le lien).
+  // Exemple Spotify     : "https://open.spotify.com/playlist/37i9dQZF1DX..."
+  // Exemple Apple Music : "https://music.apple.com/fr/playlist/nom/pl.u-xxxxxxx"
   spotifyPlaylist: "",
+  appleMusicPlaylist: "",
+
+  // Les titres affichés sur le site (artiste, titre), dans l'ordre.
+  playlistTracks: [
+    ["Raye", "WHERE IS MY HUSBAND!"],
+    ["Olivia Dean", "Man I Need"],
+    ["Rosalía", "La Perla"],
+    ["Tems", "What You Need"],
+    ["Kehlani", "Out the Window"],
+    ["Sienna Spiro", "Die On This Hill"],
+    ["Phoebe Bridgers", "Lost Boys"]
+  ],
 
   // Newsletter : adresse du formulaire fournie par le service choisi (Brevo, Substack…)
   newsletterAction: "",
