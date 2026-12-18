@@ -391,3 +391,5 @@ input::placeholder{color:#8A5A6C}
 /* cadrage des photos */
 .ph img[src$="une.jpg"],.une-pics .cut img{object-position:50% 22%}
 .ph img[src$="actu-brit-awards.jpg"]{object-position:72% 50%}
+.ph img[src*="portrait-"]{object-position:50% 18%}
+.ph img[src$="juliette-2.jpg"]{object-position:50% 30%}
