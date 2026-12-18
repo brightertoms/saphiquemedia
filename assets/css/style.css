@@ -464,3 +464,30 @@ a,button,[role=button],label{touch-action:manipulation}
   .socials .title .caps{font-size:clamp(30px,3vw,46px)}
   .socials .title .sig{font-size:clamp(52px,5.2vw,84px);margin-left:clamp(16px,2.4vw,40px)}
 }
+
+/* ===== Le collage se manipule (accueil) ===== */
+.grab{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;transition:scale .2s var(--ease-out),box-shadow .2s var(--ease-out)}
+.grab.is-dragging{cursor:grabbing;z-index:5;scale:1.07;box-shadow:0 18px 34px rgba(70,8,32,.32)}
+.flag.grab::before{content:"";position:absolute;inset:-10px}
+.collage-reset{position:absolute;right:0;top:-22px;z-index:6;border:0;padding:8px 16px;font:400 15px/1 var(--type);color:var(--wine);background:repeating-linear-gradient(-45deg,rgba(255,255,255,.75) 0 6px,rgba(251,231,236,.75) 6px 12px);box-shadow:0 3px 8px rgba(70,8,32,.15);rotate:-2deg;cursor:pointer;min-height:44px}
+.collage-reset[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.grab{transition:none}}
+
+/* ===== Changer de page = tourner une page du carnet ===== */
+.site-head{view-transition-name:site-head}
+::view-transition-old(root){animation:vt-out .26s var(--ease-out) both}
+::view-transition-new(root){animation:vt-in .48s var(--ease-out) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-12px) rotate(-.5deg)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(28px) rotate(.8deg)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+
+/* ===== Article : barre de lecture en washi tape ===== */
+.read-tape{position:fixed;top:0;left:0;right:0;height:7px;z-index:60;transform-origin:left center;transform:scaleX(0);background:repeating-linear-gradient(-45deg,var(--hot) 0 8px,#F7A9C4 8px 16px);box-shadow:0 1px 3px rgba(70,8,32,.2);pointer-events:none}
+
+/* ===== Les polaroids et cartes bougent un peu au défilement, comme du papier ===== */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .polaroid.lift,.feed.lift,.card.lift{animation:paper-sway linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+    @keyframes paper-sway{from{rotate:-1.6deg;translate:0 14px}to{rotate:1.6deg;translate:0 -14px}}
+  }
+}
