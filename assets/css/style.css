@@ -296,9 +296,12 @@ input::placeholder{color:#8A5A6C}
 .foot-brand{display:flex;align-items:center;gap:14px}
 .foot-brand .round{width:56px;height:56px;border-radius:50%;background:var(--logo);overflow:hidden;border:3px solid #F7C6DA}
 .foot-brand .round img{width:100%;height:100%;object-fit:contain}
-.foot-links{display:flex;flex-wrap:wrap;gap:12px 22px}
-.foot-links a{color:var(--rose-text)}
-.foot-links a:hover{color:#fff}
+.foot-in{align-items:flex-start}
+.foot-cols{display:flex;flex-wrap:wrap;gap:28px 56px}
+.foot-col{display:flex;flex-direction:column;gap:9px}
+.foot-h{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.75;margin-bottom:4px}
+.foot-col a{color:var(--rose-text);text-decoration:none;padding-block:2px}
+.foot-col a:hover,.foot-col a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 /* article */
 .art-head{padding-block:40px 30px}
@@ -335,7 +338,7 @@ input::placeholder{color:#8A5A6C}
 .prono-icons svg{width:52px;height:52px}
 
 /* page intérieure : en-tête */
-.page-head{padding-block:30px 10px}
+.page-head{padding-top:30px}
 
 /* apparitions au scroll */
 .js .reveal{opacity:0;transform:translateY(22px) rotate(calc(var(--r,0deg) + 1.5deg));transition:opacity .7s var(--ease-out),transform .9s var(--ease-out);transition-delay:var(--d,0ms)}
@@ -377,7 +380,7 @@ input::placeholder{color:#8A5A6C}
 
 /* reel Instagram intégré dans une carte */
 .reel-card{padding:10px}
-.reel-inline{position:relative;min-height:420px;background:linear-gradient(160deg,#C98AA0,#9C3A63);overflow:hidden}
+.reel-inline{position:relative;min-height:420px;background:linear-gradient(160deg,#9C3A63,#5C0F2F);overflow:hidden}
 .reel-inline.is-ready{background:#fff;min-height:0}
 .reel-inline .instagram-media{margin:0!important;min-width:0!important;max-width:100%!important;width:100%!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 .reel-inline:not(.is-ready) .instagram-media{position:absolute!important;inset:0;opacity:0;pointer-events:none}
@@ -408,3 +411,11 @@ input::placeholder{color:#8A5A6C}
 .ph img[src$="actu-kehlani.jpg"],.ph img[src$="actu-doechii.jpg"]{object-position:50% 20%}
 .ph img[src$="serie-gentleman-jack.jpg"]{object-position:78% 50%}
 .ph img[src$="film-carol.jpg"]{object-position:62% 50%}
+
+/* audit : cartes renvoyant vers Instagram, état vide */
+.card .ext{display:inline-flex;align-items:center;gap:7px;margin-top:10px;font-size:13px;font-weight:600;color:var(--wine)}
+.card .ext svg{width:15px;height:15px}
+.empty{margin:10px auto 0;max-width:46ch;text-align:center;font:400 22px/1.4 var(--type);color:var(--wine);padding:34px 20px;border:2px dashed rgba(125,22,64,.35);border-radius:14px}
+.empty.is-hidden{display:none}
+[hidden]{display:none!important}
+article.polaroid h3,article.polaroid p{margin:0}

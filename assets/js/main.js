@@ -90,6 +90,8 @@
           var cats = item.getAttribute("data-cat").split(" ");
           item.classList.toggle("is-hidden", f !== "tout" && cats.indexOf(f) === -1);
         });
+        var empty = target.parentNode.querySelector("[data-empty]");
+        if (empty) empty.classList.toggle("is-hidden", !!target.querySelector("[data-cat]:not(.is-hidden)"));
       });
     });
   });
@@ -119,8 +121,9 @@
   }
 
   /* TikTok : profil officiel, avec ses dernières vidéos, mis à jour par TikTok */
-  document.querySelectorAll("[data-tiktok]").forEach(function (box) {
-    if (!C.tiktokLive || !C.tiktokHandle) return;
+  function mountTikTok(box) {
+    if (!C.tiktokLive || !C.tiktokHandle || box.getAttribute("data-mounted")) return;
+    box.setAttribute("data-mounted", "1");
     var h = C.tiktokHandle;
     var bq = document.createElement("blockquote");
     bq.className = "tiktok-embed";
@@ -144,7 +147,14 @@
       if (box.querySelector("iframe")) { if (holder) holder.remove(); clearInterval(t); }
       else if (tries > 24) { bq.remove(); clearInterval(t); }
     }, 500);
-  });
+  }
+  var ttBoxes = document.querySelectorAll("[data-tiktok]");
+  if ("IntersectionObserver" in window) {
+    var tto = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { mountTikTok(e.target); tto.unobserve(e.target); } });
+    }, { rootMargin: "600px 0px" });
+    ttBoxes.forEach(function (b) { tto.observe(b); });
+  } else ttBoxes.forEach(mountTikTok);
 
   /* Instagram : le post choisi dans config.js */
   document.querySelectorAll("[data-instagram]").forEach(function (box) {
@@ -190,6 +200,8 @@
     var am = (C.appleMusicPlaylist || "").match(/music\.apple\.com\/(.+)$/);
     if (!sp && !am) return;
     box.innerHTML = "";
+    box.hidden = false;
+    document.querySelectorAll("[data-listen]").forEach(function (l) { l.hidden = false; });
     if (sp) box.appendChild(frame("https://open.spotify.com/embed/playlist/" + sp[1] + "?utm_source=generator&theme=0", 380, "Playlist du mois sur Spotify"));
     if (am) box.appendChild(frame("https://embed.music.apple.com/" + am[1].split("?")[0], 450, "Playlist du mois sur Apple Music"));
   });

@@ -45,7 +45,7 @@ Tout se règle dans un seul fichier : `assets/js/config.js`.
 
 ## Le logo
 
-`img/logo-saphique.png` est le logo original de Saphique Média, détouré sur fond transparent.
+`img/logo-saphique.webp` est le logo original de Saphique Média, détouré sur fond transparent.
 `img/logo-carre.jpg` est la version carrée d'origine (pastilles rondes, icône du site).
 Le nom du média n'est jamais réécrit dans une autre police : partout où il apparaît en grand, c'est le logo.
 
