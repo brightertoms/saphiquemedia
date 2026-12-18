@@ -30,7 +30,9 @@
 @view-transition{navigation:auto}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bubble);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bubble);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:var(--red-ink);text-underline-offset:4px}
 a:hover{color:#4A0716}
@@ -49,8 +51,6 @@ p{margin:0}
 .grain::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* bandeau maquette */
-.mockbar{background:var(--wine-deep);color:var(--rose-text);font:500 12px/1.4 var(--sans);text-align:center;padding:7px 16px;letter-spacing:.02em}
 
 /* en-tête */
 .site-head{position:sticky;top:0;z-index:50;transition:background-color .3s var(--ease-out),box-shadow .3s var(--ease-out)}
@@ -91,7 +91,7 @@ p{margin:0}
 .title{position:relative;display:inline-block}
 .title .caps{display:block;font:700 clamp(32px,4.4vw,54px)/1 var(--sans);color:var(--red);letter-spacing:.02em;text-transform:uppercase}
 .title .sig{display:block;margin:-.24em 0 0 clamp(18px,9vw,140px);font:700 clamp(64px,7.6vw,108px)/1 var(--script);color:var(--wine);white-space:nowrap}
-.title .sig.wrapok{white-space:normal;text-wrap:balance;max-width:14ch}
+.title .sig.wrapok{white-space:normal;text-wrap:balance;max-width:20ch}
 .lede{margin-top:10px;max-width:58ch;font-size:16px;line-height:1.65;color:var(--ink-soft)}
 .section{padding-block:clamp(72px,9vw,120px)}
 .kick{font:400 15px/1.3 var(--type);color:var(--red-ink)}
@@ -126,7 +126,6 @@ a:hover .ph img{transform:scale(1.04)}
   background:repeating-linear-gradient(-45deg,rgba(255,255,255,.35) 0 2px,transparent 2px 14px)}
 .ph .ph-label{display:none}
 .ph.is-empty .ph-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center;font:600 13px/1.3 var(--sans);color:var(--slot-ink,#3A0716)}
-.ph-label small{font:400 11px/1.3 var(--type);opacity:.85}
 
 /* ouverture (accueil) */
 .hero{background:linear-gradient(180deg,var(--bubble-hi) 0%,var(--bubble) 48%,#E58FB3 100%);overflow:hidden}
@@ -318,8 +317,8 @@ input::placeholder{color:#8A5A6C}
 .nominee{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;padding:56px 0;border-top:2px dashed rgba(125,22,64,.25)}
 .nominee:nth-child(even) .duo{order:2}
 .duo{position:relative;display:flex;align-items:center}
-.duo .ph{position:relative;z-index:1;width:62%;aspect-ratio:1;box-shadow:0 10px 24px rgba(70,8,32,.3)}
-.duo .vinyl{width:56%;margin-left:-10%}
+.duo .ph{position:relative;z-index:1;width:58%;aspect-ratio:1;box-shadow:0 10px 24px rgba(70,8,32,.3)}
+.duo .vinyl{width:50%;margin-left:-8%;flex:none}
 .duo .vinyl svg,.deck .vinyl svg{transform:rotate(40deg)}
 .nominee h2{font:400 clamp(40px,4.6vw,60px)/1 var(--serif);color:var(--wine);text-transform:uppercase}
 .nominee .count{display:inline-block;margin-top:12px}
@@ -376,20 +375,36 @@ input::placeholder{color:#8A5A6C}
 
 .dark + .newsletter{border-top:32px solid var(--bubble)}
 
-/* lecteur vidéo (reels Instagram) */
-.reel-modal{border:0;padding:0;background:transparent;max-width:min(94vw,460px);width:100%;overflow:visible}
-.reel-modal::backdrop{background:rgba(42,15,28,.55);backdrop-filter:blur(3px)}
-.reel-modal[open]{animation:drop .45s var(--ease-out)}
-.reel-sheet{position:relative;background:#fff;padding:14px 14px 18px;box-shadow:0 24px 60px rgba(42,15,28,.45);transform:rotate(-1deg);max-height:88vh;overflow:auto}
-.reel-sheet .tape{top:-12px;left:50%;margin-left:-60px}
-.reel-close{position:absolute;top:-16px;right:-12px;z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:var(--wine);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(42,15,28,.35)}
-.reel-box{min-height:420px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;background:var(--blush)}
-.reel-box .instagram-media{margin:0!important;min-width:0!important;width:100%!important}
-.reel-wait{font:400 15px/1.4 var(--type);color:var(--red-ink);padding:30px;text-align:center}
-.reel-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font:600 14px/1.3 var(--sans)}
+/* reel Instagram intégré dans une carte */
+.reel-card{padding:10px}
+.reel-inline{position:relative;min-height:420px;background:linear-gradient(160deg,#C98AA0,#9C3A63);overflow:hidden}
+.reel-inline.is-ready{background:#fff;min-height:0}
+.reel-inline .instagram-media{margin:0!important;min-width:0!important;max-width:100%!important;width:100%!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.reel-inline:not(.is-ready) .instagram-media{position:absolute!important;inset:0;opacity:0;pointer-events:none}
+.reel-holder{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:420px;text-decoration:none;color:#fff}
+.reel-holder .play{position:static;margin:0}
+.reel-ig{width:38px;height:38px;color:#fff;opacity:.9}
+.reel-ig svg{width:100%;height:100%}
+.reel-hint{font:400 14px/1.3 var(--type);color:#fff}
+.reel-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:600 14px/1 var(--sans);color:var(--wine);text-decoration:none;padding:10px 0}
+.reel-link svg{width:18px;height:18px}
+.reel-link:hover{text-decoration:underline}
+.card h3 a{color:inherit;text-decoration:none}
+
+/* encarts réseaux sans post choisi */
+.ig-profile,.tt-holder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px 18px 24px;border-radius:8px;text-decoration:none;text-align:center;font:600 15px/1.4 var(--sans)}
+.ig-profile{background:var(--blush);color:var(--wine)}
+.ig-profile img{width:62%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 8px 20px rgba(70,8,32,.2);transition:transform .4s var(--ease-out)}
+.ig-profile:hover img{transform:rotate(-6deg) scale(1.03)}
+.tt-holder{min-height:420px;background:linear-gradient(160deg,#3A1424,#161012);color:#fff}
+.tt-holder .reel-ig{width:44px;height:44px}
 
 /* cadrage des photos */
 .ph img[src$="une.jpg"],.une-pics .cut img{object-position:50% 22%}
 .ph img[src$="actu-brit-awards.jpg"]{object-position:72% 50%}
 .ph img[src*="portrait-"]{object-position:50% 18%}
 .ph img[src$="juliette-2.jpg"]{object-position:50% 30%}
+.ph img[src$="actu-ariana-cinema.jpg"]{object-position:50% 0}
+.ph img[src$="actu-kehlani.jpg"],.ph img[src$="actu-doechii.jpg"]{object-position:50% 20%}
+.ph img[src$="serie-gentleman-jack.jpg"]{object-position:78% 50%}
+.ph img[src$="film-carol.jpg"]{object-position:62% 50%}

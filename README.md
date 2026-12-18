@@ -32,7 +32,6 @@ Noms attendus :
 - **Films & séries** : `film-portrait.jpg`, `film-carol.jpg`, `film-bottoms.jpg`, `serie-feel-good.jpg`, `serie-gentleman-jack.jpg`, `serie-generation-q.jpg`
 - **Portraits** : `portrait-doechii.jpg`, `portrait-kehlani.jpg`, `portrait-chappell-roan.jpg`, `portrait-raye.jpg`, `portrait-phoebe-bridgers.jpg`, `portrait-tems.jpg`
 - **Juliette** : `juliette-1.jpg`, `juliette-2.jpg`, `juliette-3.jpg`, `juliette-avatar.jpg`
-- **Réseaux** (image d'attente, facultatif) : `dernier-tiktok.jpg`, `dernier-instagram.jpg`
 
 ## Brancher les réseaux, la playlist et la newsletter
 
@@ -40,9 +39,9 @@ Tout se règle dans un seul fichier : `assets/js/config.js`.
 
 - **TikTok** : déjà branché. Le site affiche le profil officiel TikTok de @saphiquemedia avec ses dernières vidéos, mises à jour automatiquement par TikTok.
 - **Instagram** : colle l'adresse du post à mettre en avant dans `instagramPost`. Instagram ne propose pas de fil automatique officiel. Pour un fil qui se met à jour tout seul, il faudra un service externe.
-- **Spotify** : colle l'adresse de la playlist dans `spotifyPlaylist`, le lecteur apparaît sur la page Playlist.
+- **Playlist** : colle le lien Spotify dans `spotifyPlaylist` et/ou le lien Apple Music dans `appleMusicPlaylist`, les lecteurs apparaissent sur la page Playlist. La liste des titres affichés se change dans `playlistTracks`.
+- **Vidéos (micro-trottoirs)** : un reel Instagram s'affiche directement dans sa carte et se lit sur place. Pour en ajouter un, mets son adresse dans `reel` pour la carte concernée.
 - **Newsletter** : colle l'adresse du formulaire du service choisi dans `newsletterAction`.
-- **Bandeau « maquette »** : passe `mockupBanner` à `false` quand le site devient officiel.
 
 ## Le logo
 

@@ -39,8 +39,5 @@ window.SAPHIQUE = {
   newsletterAction: "",
 
   // Contact
-  email: "contact@saphiquemedia.com",
-
-  // Bandeau "maquette" en haut de page (mettre false quand le site est officiel)
-  mockupBanner: true
+  email: "contact@saphiquemedia.com"
 };

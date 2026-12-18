@@ -3,12 +3,6 @@
   var C = window.SAPHIQUE || {};
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* Bandeau maquette */
-  if (C.mockupBanner === false) {
-    var bar = document.querySelector(".mockbar");
-    if (bar) bar.remove();
-  }
-
   /* Liens réseaux et e-mail depuis la config */
   document.querySelectorAll("[data-link]").forEach(function (a) {
     var k = a.getAttribute("data-link");
@@ -200,46 +194,42 @@
     if (am) box.appendChild(frame("https://embed.music.apple.com/" + am[1].split("?")[0], 450, "Playlist du mois sur Apple Music"));
   });
 
-  /* Vidéos Instagram (micro-trottoirs) : elles se lisent directement sur le site */
-  var reelModal = null;
-  function openReel(url, title) {
-    if (!reelModal) {
-      reelModal = document.createElement("dialog");
-      reelModal.className = "reel-modal";
-      reelModal.setAttribute("aria-label", "Vidéo");
-      reelModal.innerHTML = '<div class="reel-sheet"><span class="tape"></span>' +
-        '<button class="reel-close" type="button" aria-label="Fermer la vidéo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-        '<div class="reel-box"></div><div class="reel-foot"><span class="reel-title"></span><a target="_blank" rel="noopener">Voir sur Instagram</a></div></div>';
-      document.body.appendChild(reelModal);
-      reelModal.querySelector(".reel-close").addEventListener("click", function () { reelModal.close(); });
-      reelModal.addEventListener("click", function (e) { if (e.target === reelModal) reelModal.close(); });
-      reelModal.addEventListener("close", function () { reelModal.querySelector(".reel-box").innerHTML = ""; });
-    }
-    var box = reelModal.querySelector(".reel-box");
-    box.innerHTML = '<p class="reel-wait">La vidéo arrive…</p>';
+  /* Vidéos Instagram (micro-trottoirs) : le reel s'affiche dans la carte et se lit sur place */
+  var reelBoxes = document.querySelectorAll("[data-reel-inline]");
+  function mountReel(box) {
+    if (box.getAttribute("data-mounted")) return;
+    box.setAttribute("data-mounted", "1");
+    var holder = box.querySelector(".reel-holder");
     var bq = document.createElement("blockquote");
     bq.className = "instagram-media";
-    bq.setAttribute("data-instgrm-permalink", url);
+    bq.setAttribute("data-instgrm-permalink", box.getAttribute("data-reel-inline"));
     bq.setAttribute("data-instgrm-version", "14");
     box.appendChild(bq);
-    reelModal.querySelector(".reel-title").textContent = title || "";
-    reelModal.querySelector(".reel-foot a").href = url;
-    if (typeof reelModal.showModal === "function") reelModal.showModal(); else reelModal.setAttribute("open", "");
     if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process();
     else loadScript("https://www.instagram.com/embed.js");
     var tries = 0, t = setInterval(function () {
       tries++;
-      if (box.querySelector("iframe")) { var w = box.querySelector(".reel-wait"); if (w) w.remove(); clearInterval(t); }
-      else if (tries > 20) { var w2 = box.querySelector(".reel-wait"); if (w2) w2.textContent = "La vidéo ne se charge pas ici. Regarde-la sur Instagram !"; clearInterval(t); }
-    }, 500);
+      if (window.instgrm && window.instgrm.Embeds && tries === 2) window.instgrm.Embeds.process();
+      var f = box.querySelector("iframe");
+      if (f) {
+        f.addEventListener("load", function () { box.classList.add("is-ready"); if (holder) holder.remove(); });
+        setTimeout(function () { box.classList.add("is-ready"); if (holder && holder.parentNode) holder.remove(); }, 2500);
+        clearInterval(t);
+      } else if (tries > 30) {
+        bq.remove(); clearInterval(t);
+        var hint = holder && holder.querySelector(".reel-hint");
+        if (hint) hint.textContent = "Regarder sur Instagram";
+      }
+    }, 400);
   }
-  document.querySelectorAll("[data-reel]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      var h = a.querySelector("h3");
-      openReel(a.getAttribute("data-reel"), h ? h.textContent : "");
-    });
-  });
+  if (reelBoxes.length) {
+    if ("IntersectionObserver" in window) {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { mountReel(en.target); rio.unobserve(en.target); } });
+      }, { rootMargin: "400px 0px" });
+      reelBoxes.forEach(function (b) { rio.observe(b); });
+    } else reelBoxes.forEach(mountReel);
+  }
 
   /* Newsletter */
   document.querySelectorAll("[data-newsletter]").forEach(function (form) {
