@@ -374,3 +374,134 @@
   /* Année du pied de page */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* ============================================================
+   Le collage de l'accueil se manipule : on attrape les drapeaux,
+   la note et la polaroid, on les pose ailleurs (comme sur un vrai
+   carnet). Le doigt guide l'objet 1:1, puis un ressort le pose.
+   ============================================================ */
+(function () {
+  "use strict";
+  var art = document.querySelector(".hero-art");
+  if (!art || !window.PointerEvent) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var items = [];
+  art.querySelectorAll(".flag, .note, .polaroid").forEach(function (el) {
+    // la grande polaroid ne se déplace qu'à la souris, pour ne jamais bloquer le défilement au doigt
+    if (el.classList.contains("polaroid") && !fine.matches) return;
+    items.push(el);
+  });
+  if (!items.length) return;
+
+  var reset = document.createElement("button");
+  reset.type = "button";
+  reset.className = "collage-reset";
+  reset.textContent = "remettre le collage en place";
+  reset.hidden = true;
+  art.appendChild(reset);
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  items.forEach(function (el) {
+    el.classList.add("grab");
+    var s = { x: 0, y: 0, vx: 0, vy: 0, tilt: 0, raf: 0, moved: false };
+    el._collage = s;
+
+    function paint() {
+      el.style.translate = s.x.toFixed(1) + "px " + s.y.toFixed(1) + "px";
+      el.style.rotate = s.tilt.toFixed(2) + "deg";
+    }
+
+    // ressort critique-amorti vers (tx, ty), lancé avec la vitesse du geste
+    function springTo(tx, ty) {
+      cancelAnimationFrame(s.raf);
+      if (reduce.matches) { s.x = tx; s.y = ty; s.tilt = 0; paint(); return; }
+      var k = 320, c = 30, last = performance.now();
+      (function step(now) {
+        var dt = Math.min(0.032, (now - last) / 1000); last = now;
+        var ax = k * (tx - s.x) - c * s.vx, ay = k * (ty - s.y) - c * s.vy;
+        s.vx += ax * dt; s.vy += ay * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+        s.tilt += (0 - s.tilt) * Math.min(1, dt * 12);
+        paint();
+        if (Math.abs(tx - s.x) + Math.abs(ty - s.y) + Math.abs(s.vx) / 60 + Math.abs(s.vy) / 60 + Math.abs(s.tilt) > 0.15) s.raf = requestAnimationFrame(step);
+        else { s.x = tx; s.y = ty; s.vx = s.vy = 0; s.tilt = 0; paint(); }
+      })(last);
+    }
+    el._springTo = springTo;
+
+    var start = null;
+    el.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      cancelAnimationFrame(s.raf);
+      el.classList.remove("settle"); // l'animation d'arrivée ne doit plus reprendre la main
+      el.style.animation = "none"; el.style.opacity = "1";
+      var a = art.getBoundingClientRect(), r = el.getBoundingClientRect();
+      start = { px: e.clientX, py: e.clientY, x: s.x, y: s.y, t: performance.now(),
+        // limites : l'objet reste dans le collage (avec un peu d'élasticité au-delà)
+        minX: s.x + (a.left - 12) - r.left, maxX: s.x + (a.right + 12) - r.right,
+        minY: s.y + (a.top - 12) - r.top, maxY: s.y + (a.bottom + 12) - r.bottom };
+      s.moved = false; s.vx = s.vy = 0;
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("is-dragging");
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!start) return;
+      var dx = e.clientX - start.px, dy = e.clientY - start.py;
+      if (!s.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+      s.moved = true;
+      var nx = start.x + dx, ny = start.y + dy;
+      // élastique : au-delà du bord, l'objet ne suit plus qu'à 20 %
+      if (nx < start.minX) nx = start.minX + (nx - start.minX) * 0.2;
+      if (nx > start.maxX) nx = start.maxX + (nx - start.maxX) * 0.2;
+      if (ny < start.minY) ny = start.minY + (ny - start.minY) * 0.2;
+      if (ny > start.maxY) ny = start.maxY + (ny - start.maxY) * 0.2;
+      var now = performance.now(), dt = Math.max(8, now - start.t) / 1000;
+      s.vx = s.vx * 0.6 + ((nx - s.x) / dt) * 0.4; s.vy = s.vy * 0.6 + ((ny - s.y) / dt) * 0.4;
+      start.t = now;
+      s.x = nx; s.y = ny;
+      s.tilt = clamp(s.vx / 90, -9, 9); // l'objet penche dans le sens du mouvement, comme du papier
+      paint();
+    });
+    function end() {
+      if (!start) return;
+      var st = start; start = null;
+      el.classList.remove("is-dragging");
+      if (!s.moved) return;
+      // il garde un peu d'élan, puis se pose dans le collage
+      var tx = clamp(s.x + s.vx * 0.12, st.minX, st.maxX), ty = clamp(s.y + s.vy * 0.12, st.minY, st.maxY);
+      springTo(tx, ty);
+      reset.hidden = false;
+    }
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+    // un glissé sur la polaroid ne doit pas ouvrir l'article
+    el.addEventListener("click", function (e) { if (s.moved) { e.preventDefault(); s.moved = false; } }, true);
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
+
+  reset.addEventListener("click", function () {
+    items.forEach(function (el) { el._springTo(0, 0); });
+    reset.hidden = true;
+  });
+})();
+
+/* Article : une bande de washi tape se déroule en haut de l'écran pendant la lecture */
+(function () {
+  "use strict";
+  var art = document.querySelector("article .art-title");
+  if (!art) return;
+  var tape = document.createElement("div");
+  tape.className = "read-tape";
+  tape.setAttribute("aria-hidden", "true");
+  document.body.appendChild(tape);
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    tape.style.transform = "scaleX(" + (h > 0 ? Math.min(1, window.scrollY / h) : 0).toFixed(4) + ")";
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
