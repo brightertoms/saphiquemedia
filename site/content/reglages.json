@@ -1,0 +1,36 @@
+{
+  "newsletter": "",
+  "spotify": "",
+  "apple_music": "",
+  "instagram_post": "",
+  "titres": [
+    {
+      "artiste": "Raye",
+      "titre": "WHERE IS MY HUSBAND!"
+    },
+    {
+      "artiste": "Olivia Dean",
+      "titre": "Man I Need"
+    },
+    {
+      "artiste": "Rosalía",
+      "titre": "La Perla"
+    },
+    {
+      "artiste": "Tems",
+      "titre": "What You Need"
+    },
+    {
+      "artiste": "Kehlani",
+      "titre": "Out the Window"
+    },
+    {
+      "artiste": "Sienna Spiro",
+      "titre": "Die On This Hill"
+    },
+    {
+      "artiste": "Phoebe Bridgers",
+      "titre": "Lost Boys"
+    }
+  ]
+}

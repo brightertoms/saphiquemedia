@@ -1,0 +1,101 @@
+[
+  {
+    "titre": "Grammys 2027 : les femmes à l’honneur",
+    "type": "lien",
+    "rubriques": [
+      "musique"
+    ],
+    "etiquette": "musique",
+    "date": "2026-11-17",
+    "image": "img/photos/actu-grammys.jpg",
+    "resume": "Cette année, nos girlies ont explosé les records de nominations.",
+    "lien": "article-grammys-2027.html",
+    "video": "",
+    "contenu": ""
+  },
+  {
+    "titre": "BRIT Awards 2025 : les moments queer de la soirée",
+    "type": "lien",
+    "rubriques": [
+      "musique"
+    ],
+    "etiquette": "musique",
+    "date": "2025-03-07",
+    "image": "img/photos/actu-brit-awards.jpg",
+    "resume": "Charli XCX, Sabrina Carpenter, JADE, Raye : ce qu’il faut retenir.",
+    "lien": "https://www.instagram.com/saphiquemedia",
+    "video": "",
+    "contenu": ""
+  },
+  {
+    "titre": "Ariana Grande : c’est quoi votre rôle de rêve ?",
+    "type": "video",
+    "rubriques": [
+      "people"
+    ],
+    "etiquette": "micro-trottoir",
+    "date": "",
+    "image": "",
+    "resume": "On a posé la question aux fans, dans la rue, à Paris.",
+    "lien": "",
+    "video": "https://www.instagram.com/reel/DgLhViPNxeg/",
+    "contenu": ""
+  },
+  {
+    "titre": "Adéla : « Ain’t in LA »",
+    "type": "lien",
+    "rubriques": [
+      "musique"
+    ],
+    "etiquette": "nouveau son",
+    "date": "",
+    "image": "img/photos/actu-adela.jpg",
+    "resume": "Le single qu’on écoute en boucle cette semaine.",
+    "lien": "https://www.instagram.com/saphiquemedia",
+    "video": "",
+    "contenu": ""
+  },
+  {
+    "titre": "Kehlani : au-delà de la musique, la voix d’une génération engagée",
+    "type": "lien",
+    "rubriques": [
+      "musique",
+      "people"
+    ],
+    "etiquette": "portrait",
+    "date": "",
+    "image": "img/photos/actu-kehlani.jpg",
+    "resume": "",
+    "lien": "portraits.html",
+    "video": "",
+    "contenu": ""
+  },
+  {
+    "titre": "Ariana Grande : de la scène au grand écran",
+    "type": "lien",
+    "rubriques": [
+      "cinema"
+    ],
+    "etiquette": "cinéma",
+    "date": "",
+    "image": "img/photos/actu-ariana-cinema.jpg",
+    "resume": "",
+    "lien": "https://www.instagram.com/saphiquemedia",
+    "video": "",
+    "contenu": ""
+  },
+  {
+    "titre": "Doechii : la nouvelle icône queer du rap à suivre absolument",
+    "type": "lien",
+    "rubriques": [
+      "musique"
+    ],
+    "etiquette": "portrait",
+    "date": "",
+    "image": "img/photos/actu-doechii.jpg",
+    "resume": "",
+    "lien": "portraits.html",
+    "video": "",
+    "contenu": ""
+  }
+]

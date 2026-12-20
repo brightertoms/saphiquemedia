@@ -1,0 +1,97 @@
+# Pages CMS : ce que Juliette peut modifier sans toucher au code.
+# Tout est en français pour elle. Doc : https://pagescms.org/docs
+media:
+  input: site/img/photos
+  output: img/photos
+
+content:
+  - name: articles
+    label: Articles
+    type: file
+    path: site/content/articles.json
+    list: true
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: type
+        label: Type d’article
+        type: select
+        description: "**Article** : le texte s’écrit ici. **Vidéo** : un reel Instagram. **Lien** : la carte ouvre une autre page."
+        options:
+          values:
+            - { value: article, label: "Article écrit sur le site" }
+            - { value: video, label: "Vidéo Instagram (reel)" }
+            - { value: lien, label: "Lien vers une autre page" }
+      - name: rubriques
+        label: Rubriques
+        type: select
+        description: Sert aux filtres de la page Actus.
+        options:
+          multiple: true
+          values:
+            - { value: musique, label: Musique }
+            - { value: cinema, label: Cinéma }
+            - { value: people, label: People }
+      - name: etiquette
+        label: Étiquette
+        type: string
+        description: Le petit mot affiché au-dessus du titre (ex. portrait, nouveau son, micro-trottoir).
+      - name: date
+        label: Date
+        type: date
+      - name: image
+        label: Photo
+        type: image
+        description: Pas besoin pour une vidéo.
+      - name: resume
+        label: Résumé
+        type: text
+        description: Une ou deux phrases, affichées sur la carte.
+      - name: contenu
+        label: Texte de l’article
+        type: rich-text
+        description: Seulement pour le type « Article ».
+        options:
+          format: html
+      - name: video
+        label: Lien de la vidéo Instagram
+        type: string
+        description: Seulement pour le type « Vidéo ». Colle le lien du reel.
+      - name: lien
+        label: Lien de la carte
+        type: string
+        description: Seulement pour le type « Lien ». Une page du site (ex. portraits.html) ou une adresse complète.
+
+  - name: reglages
+    label: Réglages
+    type: file
+    path: site/content/reglages.json
+    fields:
+      - name: newsletter
+        label: Lien de la newsletter
+        type: string
+        description: L’adresse de ta page Substack. Le bouton d’inscription s’affiche dès qu’elle est remplie.
+      - name: spotify
+        label: Playlist Spotify
+        type: string
+        description: Le lien de partage de la playlist du mois.
+      - name: apple_music
+        label: Playlist Apple Music
+        type: string
+      - name: instagram_post
+        label: Post Instagram mis en avant
+        type: string
+        description: Le lien d’un post, affiché dans la rubrique « Sur nos réseaux ».
+      - name: titres
+        label: Titres de la playlist
+        type: object
+        list: true
+        fields:
+          - name: artiste
+            label: Artiste
+            type: string
+          - name: titre
+            label: Titre
+            type: string
